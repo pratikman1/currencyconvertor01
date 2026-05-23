@@ -8,8 +8,8 @@ function CurrencyConvertor() {
   const [currencies, setCurrencies] = useState([]);
   const [amount, setAmount] = useState(1);
 
-  const [fromCurrency, setFromCurrency] = useState();
-  const [toCurrency, setToCurrency] = useState();
+  const [fromCurrency, setFromCurrency] = useState("USD");
+  const [toCurrency, setToCurrency] = useState("INR");
   const [convertedAmount, setConvertedAmount] = useState(null);
   const [converting, setConverting] = useState(false);
 
@@ -18,9 +18,9 @@ function CurrencyConvertor() {
     try {
       const response = await fetch("https://api.frankfurter.dev/v2/currencies");
       const data = await response.json();
-      const defaultData= Object.keys(data);
-      setFromCurrency(defaultData[0].iso_code);
-      setToCurrency(defaultData[1].iso_code );
+
+      
+   
 
       setCurrencies(data);
     } catch (error) {
@@ -43,9 +43,8 @@ function CurrencyConvertor() {
       );
       const data = await response.json();
 
-      console.log(fromCurrency, toCurrency, data);
 
-      setConvertedAmount(data)
+      setConvertedAmount(data[0].rate * amount);
     } catch (error) {
       console.log("Error Fetching", error);
     }
@@ -59,7 +58,7 @@ function CurrencyConvertor() {
     setFromCurrency(toCurrency);
     setToCurrency(fromCurrency);
   };
-console.log(fromCurrency, toCurrency);
+// console.log(fromCurrency, toCurrency);
   return (
     <div className="max-w-xl mx-auto my-10 p-5 rounded-lg shadow-md bg-white">
       <h2 className="text-2xl text-gray-800 font-semibold mb-4">
@@ -114,7 +113,7 @@ console.log(fromCurrency, toCurrency);
       </div>
 
       <div className="mt-4 text-lg text-right text-green-600">
-        Converted Amount: 69 USD
+        Converted Amount: {convertedAmount }
       </div>
     </div>
   );

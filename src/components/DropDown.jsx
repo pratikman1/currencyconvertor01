@@ -26,7 +26,9 @@ function CurrencyDropdown({
             <hr />
 
             {currencies.map((currency) => {
-              return <option value={currency.iso_code}>{currency.iso_code}</option>;
+              return <option key={currency.iso_code} value={currency.iso_code}>
+                {currency.iso_code}
+              </option>;
             })}
           </select>
 
